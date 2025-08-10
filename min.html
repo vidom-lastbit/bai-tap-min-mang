@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tìm giá trị nhỏ nhất</title>
+</head>
+<body>
+    <label for="arrayInput">Nhập mảng (các số cách nhau bằng dấu phẩy):</label><br>
+    <input type="text" id="arrayInput">
+    <button onclick="findMin()">Tìm giá trị nhỏ nhất</button>
+    <p id="result"></p>
+
+    <script>
+        function minArray(arr) {
+            if (arr.length === 0) return -1;
+            let min = arr[0];
+            for (let i = 1; i < arr.length; i++) {
+                if (arr[i] < min) {
+                    min = arr[i];
+                }
+            }
+            return min;
+        }
+
+        function findMin() {
+            const input = document.getElementById("arrayInput").value;
+            const arr = input.split(",").map(Number).filter(n => !isNaN(n));
+            const min = minArray(arr);
+            const resultText = min === -1 ? "Mảng rỗng!" : `Giá trị nhỏ nhất là: ${min}`;
+            document.getElementById("result").textContent = resultText;
+        }
+    </script>
+</body>
+</html>
